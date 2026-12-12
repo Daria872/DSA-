@@ -1,0 +1,118 @@
+***Aggressive Cows***
+Difficulty: MediumAccuracy: 59.57%Submissions: 262K+Points: 4Average Time: 30m
+Given an integer array arr[], which denotes the positions of stalls. All the positions are distinct. There are k aggressive cows.
+
+Assign the cows to the stalls such that the minimum distance between any two cows is maximized.
+
+Examples:
+
+Input: arr[] = [1, 2, 4, 8, 9], k = 3
+Output: 3
+Explanation: The first cow can be placed at arr[0], the second at arr[2], and the third at arr[3]. The minimum distance between any two cows is 3 (between arr[0] and arr[2]), which is the maximum possible among all valid arrangements.
+
+Core concept:
+1. There are multiple ways to place k distinct cows. The solution is to return the maximum possible out of all the answers
+2. Max(min1,min2,min3....) where min represents the minimum distance between consecutive cows placed
+3. Work on what values can fetch the answer
+4. Fix the distance between consecutive cows. If the distance is equal to or exceeded, place a new cow there and continue by using last to keep track of position 
+5. The minimum distance between 2 cows can be '1' i.e. [1,2] and also if only 2 cows are to be placed the range can go up to 'maxi-mini'
+
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+
+using namespace std;
+
+bool func(vector<int>&arr, int dist, int k){
+    int cnt=1,last=arr[0];
+    for(int i=1;i<arr.size();i++){
+        if(arr[i]-last>=dist){
+            cnt++;
+            last=arr[i];
+        }
+    }
+    return cnt>=k;
+}
+
+int main() {
+    int n;
+    cout<<"Enter the number of elements:"<<endl;
+    cin>>n;
+    vector<int>arr;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    int k;
+    cout<<"Enter the number of cows to be placed (k):"<<endl;
+    cin>>k;
+    int ans=-1;
+    int mini=*min_element(arr.begin(),arr.end());
+    int maxi=*max_element(arr.begin(),arr.end());
+    for(int i=1;i<=maxi-mini;i++){
+        if(func(arr,i,k)){
+            continue;
+        }   
+        else{
+            cout<<"Result is :"<<i-1;
+            return 0;
+        }
+    }
+    cout<<"Not possible to place"<<ans<<endl;
+}
+
+App2: Using Binary Search
+
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+#include <vector>
+#include <algorithm>
+#include <iostream>
+#include <numeric>
+
+using namespace std;
+
+bool func(vector<int>&arr, int dist, int k){
+    int cnt=1,last=arr[0];
+    for(int i=1;i<arr.size();i++){
+        if(arr[i]-last>=dist){
+            cnt++;
+            last=arr[i];
+        }
+    }
+    return cnt>=k;
+}
+
+int main() {
+    int n;
+    cout<<"Enter the number of elements:"<<endl;
+    cin>>n;
+    vector<int>arr;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    int k;
+    cout<<"Enter the number of cows to be placed (k):"<<endl;
+    cin>>k;
+    int ans=-1;
+    int mini=*min_element(arr.begin(),arr.end());
+    int maxi=*max_element(arr.begin(),arr.end());
+    int low=1,high=maxi-mini;
+    while(low<=high){
+        int mid=low+(high-low);
+        if(func(arr,mid,k)){
+            ans=mid;
+            low=mid+1;
+        }
+        else{
+            high=mid-1;
+        }
+    }
+    cout<<"Result is:"<<ans<<endl;
+}
