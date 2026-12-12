@@ -63,3 +63,64 @@ int main() {
     }
   }
 }
+
+//Using Binary Search
+
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+
+using namespace std;
+
+bool func(vector<int>&bloomDay, int days, int m, int k){
+    int cnt=0,noOfB=0;
+    for(int i=0;i<bloomDay.size();i++){
+      if(bloomDay[i]<=days){
+        cnt++;
+      }
+      else{
+        noOfB+=(cnt/k);
+        cnt=0;
+      }
+    }
+    //Last bouqet
+    noOfB+=(cnt/k);
+    return noOfB>=m;
+}
+int main() {
+  vector<int>bloomDay;
+  int n;
+  cout<<"Enter the number of elements:"<<endl;
+  cin>>n;
+  cout<<"Enter the array elements:"<<endl;
+  for(int i=0;i<n;i++){
+     int x;
+     cin>>x;
+     bloomDay.push_back(x);
+  }
+  int m;
+  cout<<"Enter m:"<<endl;
+  cin>>m;
+  int k;
+  cout<<"Enter k:"<<endl;
+  cin>>k;
+  //Impossible case
+  if(m*k>n) cout<<"Impossible to make a boquet (-1)"<<endl;
+  int maxi=*max_element(bloomDay.begin(),bloomDay.end());
+  int low=1,high=maxi;
+  int ans=-1;
+  while(low<=high){
+    int mid=low+(high-low)/2;
+    if(func(bloomDay,mid,m,k)){
+      ans=mid;
+      high=mid-1;
+    }
+    else{
+      low=mid+1;
+    }
+  }
+  cout<<ans;
+}
