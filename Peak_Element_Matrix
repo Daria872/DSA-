@@ -1,0 +1,74 @@
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+//Stores row index
+int maxi(vector<vector<int>>&mat, int n, int m, int mid){
+    int maxi_ele=-1,indx=-1;
+    for(int i=0;i<n;i++){
+        if(mat[i][mid]>maxi_ele){
+            maxi_ele=mat[i][mid];
+            indx=i;
+        }
+    }
+    return indx;
+}
+
+//To return the index of the peak element as {row,col}
+
+//1. Apply Binary search from 0 to m-1
+//2. Find the maximum element in that column by comparing on all rows in that column
+//3. Compare on left and right
+//4. If both elements are less than the found, return it
+//5. Apply usual peak element logic and here, move to the greater side
+
+vector<int> func(vector<vector<int>>&mat, int n, int m){
+    int low=0,high=m-1;
+    while(low<=high){
+        int mid=low+(high-low)/2;
+        int row=maxi(mat,n,m,mid);
+        int left=mid-1>=0?mat[row][mid-1]:-1;
+        int right=mid+1<m?mat[row][mid+1]:-1;
+        if(mat[row][mid]>=left && mat[row][mid]>=right){
+            return {row,mid};
+        }
+        else if(mat[row][mid]>left){
+            low=mid+1;
+        }
+        else{
+            high=mid-1;
+        }
+    }
+    return {-1,-1};
+}
+
+int main() {
+    int n,m;
+
+    // Example:
+    // 4 4
+    // 10 20 15 4
+    // 21 30 14 3
+    // 7  16 32 2
+    // 5  9  18 1
+    //
+    // Expected peak: 30 at index (1,1)
+
+    cout<<"Enter the number of rows:"<<endl;
+    cin>>n;
+    cout<<"Enter the number of columns:"<<endl;
+    cin>>m;
+    cout<<"Enter the matrix elements:"<<endl;
+    vector<vector<int>>mat(n,vector<int>(m));
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+           cin>>mat[i][j];
+        }
+    }
+    vector<int>res=func(mat,n,m);
+    for(int i=0;i<2;i++){
+        cout<<res[0]<<" "<<res[1]<<endl;
+    }
+}
