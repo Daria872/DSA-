@@ -1,0 +1,66 @@
+Koko loves to eat bananas. There are n piles of bananas, the ith pile has piles[i] bananas. The guards have gone and will come back in h hours.
+
+Koko can decide her bananas-per-hour eating speed of k. Each hour, she chooses some pile of bananas and eats k bananas from that pile. If the pile has less than k bananas, she eats all of them instead and will not eat any more bananas during this hour.
+
+Koko likes to eat slowly but still wants to finish eating all the bananas before the guards return.
+
+Return the minimum integer k such that she can eat all the bananas within h hours.
+
+ 
+
+Example 1:
+
+Input: piles = [3,6,7,11], h = 8
+
+Output: 4
+
+Explanation:
+
+At a speed of 4 bananas per hour, Koko takes 1, 2, 2, and 3 hours to finish the respective piles, totaling 8 hours.
+
+
+// Online C++ compiler (editor)
+// Write and run C++ online using this editor.
+#include <iostream>
+#include <vector>
+#include <cmath>
+#include <algorithm>
+
+using namespace std;
+
+bool func(vector<int>&arr, int k, int h){
+    int hrs=0;
+    for(int i=0;i<arr.size();i++){
+        hrs+=(arr[i]+k-1)/k;
+    }
+    return hrs<=h;
+}
+int main() {
+    vector<int>arr;
+    int n;
+    cout<<"Enter the number of elements:"<<endl;
+    cin>>n;
+    cout<<"Enter the array elements:"<<endl;
+    for(int i=0;i<n;i++){
+        int x;
+        cin>>x;
+        arr.push_back(x);
+    }
+    int h;
+    cout<<"Enter the number of hours:"<<endl;
+    cin>>h;
+    int maxi=*max_element(arr.begin(),arr.end());
+    int low=1,high=maxi;
+    int ans=-1;
+    while(low<=high){
+      int mid=low+(high-low)/2;
+      if(func(arr,mid,h)){
+        ans=mid;
+        high=mid-1;
+      }
+      else{
+        low=mid+1;
+      }
+    }
+    cout<<"The minimum value of k is:"<<ans;
+}
